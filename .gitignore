@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+.env
+.env.local
+.env.*.local
+*.log
+.pglite-data/
+packages/database/.pglite-data/
+*.tsbuildinfo
+.DS_Store
+eval-reports/

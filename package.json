@@ -1,0 +1,32 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy Genie — AI-Powered Food Ordering Platform Using MCP (India AI Open)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @twiggy/shared && npm run db:generate && npm run build -w @twiggy/database && npm run build -w @twiggy/agent && npm run build -w @twiggy/server && npm run build -w @twiggy/web",
+    "build:backend": "npm run build -w @twiggy/shared && npm run db:generate && npm run build -w @twiggy/database && npm run build -w @twiggy/agent && npm run build -w @twiggy/server",
+    "db:generate": "npm run generate -w @twiggy/database",
+    "db:migrate": "npm run migrate -w @twiggy/database",
+    "db:migrate:deploy": "npm run migrate:deploy -w @twiggy/database",
+    "db:seed": "npm run seed -w @twiggy/database",
+    "db:local": "npm run local-pg -w @twiggy/database",
+    "dev:server": "npm run dev -w @twiggy/server",
+    "dev:web": "npm run dev -w @twiggy/web",
+    "test": "npm run test -w @twiggy/shared && npm run test -w @twiggy/server",
+    "eval": "npm run eval -w @twiggy/server",
+    "typecheck": "npm run typecheck -w @twiggy/shared && npm run typecheck -w @twiggy/database && npm run typecheck -w @twiggy/agent && npm run typecheck -w @twiggy/server && npm run typecheck -w @twiggy/web"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
